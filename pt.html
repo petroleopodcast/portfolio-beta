@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julio Moreira — Leitura crítica e beta reading</title>
+  <meta name="description" content="Leitura crítica e beta reading estruturados para romance, dark romance, fantasia e romantasia. Feedback humano, com apoio de IA.">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="pt-BR" href="pt.html">
+  <style>
+
+:root {
+  --bg: #f3eee4;
+  --bg-band: #ebe4d6;
+  --paper: #fffdf8;
+  --ink: #1c1712;
+  --ink-soft: #3f3832;
+  --muted: #6a6258;
+  --line: #d6cdb8;
+  --accent: #6e2c2c;
+  --accent-hover: #4e1c1c;
+  --accent-soft: #f4e7e0;
+  --gold: #8a6a3b;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+img { max-width: 100%; }
+.wrap { width: min(1080px, calc(100% - 2.4rem)); margin: 0 auto; }
+.wrap-narrow { width: min(760px, calc(100% - 2.4rem)); margin: 0 auto; }
+header.site {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(243, 238, 228, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+header.site .bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  width: min(1080px, calc(100% - 2.4rem));
+  margin: 0 auto;
+}
+.brand {
+  font-family: Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.1rem;
+  font-size: 0.88rem;
+}
+.nav-links a { color: var(--ink-soft); text-decoration: none; }
+.nav-links a:hover { color: var(--accent); }
+.lang {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+.lang a, .lang span {
+  padding: 0.28rem 0.7rem;
+  text-decoration: none;
+  color: var(--muted);
+  background: transparent;
+}
+.lang [aria-current="page"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.hero {
+  padding: 3.4rem 0 3.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.kicker {
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin: 0 0 0.85rem;
+}
+h1, h2, h3, .serif {
+  font-family: Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+h1 {
+  font-size: clamp(2rem, 4.6vw, 3.15rem);
+  margin: 0 0 1rem;
+}
+.lede {
+  font-size: 1.18rem;
+  color: var(--ink-soft);
+  max-width: 40rem;
+  margin: 0 0 1.4rem;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.4rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 1.7rem;
+}
+.hero-meta span { display: inline-flex; align-items: baseline; gap: 0.45rem; }
+.hero-meta span::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-1px);
+  flex: 0 0 auto;
+}
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff !important;
+  text-decoration: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 3px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+.btn:hover { background: var(--accent-hover); }
+.btn.ghost {
+  background: transparent;
+  color: var(--ink) !important;
+  border: 1px solid var(--line);
+  margin-left: 0.5rem;
+}
+.btn.ghost:hover { border-color: var(--ink); }
+section { padding: 3.1rem 0; }
+section.alt { background: var(--bg-band); }
+section h2 {
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  margin: 0 0 0.55rem;
+}
+.section-intro {
+  color: var(--ink-soft);
+  max-width: 40rem;
+  margin: 0 0 1.8rem;
+}
+.grid-3, .grid-2, .steps, .cases {
+  display: grid;
+  gap: 1rem;
+}
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.card, .step, .case {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.2rem 1.2rem 1.25rem;
+}
+.card h3, .step h3, .case h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.4rem;
+}
+.card p, .step p { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
+.card .tag, .case .tag, .step .n {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+.step { display: grid; grid-template-columns: auto 1fr; gap: 0.85rem; align-items: start; }
+.step .n {
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  letter-spacing: 0;
+  font-size: 0.85rem;
+  margin: 0;
+}
+.notice {
+  background: var(--accent-soft);
+  border: 1px solid #e2cfc6;
+  border-radius: 6px;
+  padding: 1rem 1.15rem;
+  margin: 0 0 1.5rem;
+  color: var(--ink-soft);
+}
+.notice strong { color: var(--ink); }
+.case { border-left: 4px solid var(--accent); }
+.case header { margin-bottom: 0.7rem; }
+.case .scale { color: var(--muted); font-size: 0.9rem; margin: 0.15rem 0 0; }
+.case dl { margin: 0; }
+.case dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--gold);
+  margin: 0.7rem 0 0.2rem;
+}
+.case dd { margin: 0; color: var(--ink-soft); }
+.case dd + dt { }
+.report ol { margin: 0; padding: 0 0 0 1.2rem; color: var(--ink-soft); }
+.report li { margin: 0.25rem 0; }
+.method p { max-width: 44rem; }
+.cta-band {
+  text-align: center;
+  padding: 3.2rem 1.2rem;
+}
+.cta-band p { color: var(--ink-soft); max-width: 36rem; margin: 0.4rem auto 1.3rem; }
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0 2.2rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+footer.site .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.5rem 0.8rem;
+}
+.skip:focus { left: 0.5rem; top: 0.5rem; z-index: 40; }
+
+@media (min-width: 861px) {
+  header.site .bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.7rem 1rem;
+  }
+  .nav-links { justify-content: flex-end; }
+  .grid-3 > .card:last-child:nth-child(3n+1) { grid-column: 2; }
+  .steps > .step:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 860px) {
+  .grid-3, .grid-2, .cases { grid-template-columns: 1fr; }
+  header.site .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 0.4rem;
+    column-gap: 0.8rem;
+  }
+  .brand { grid-column: 1; grid-row: 1; white-space: nowrap; }
+  .lang { grid-column: 2; grid-row: 1; margin: 0; justify-self: end; align-self: center; width: max-content; }
+  .nav-links { grid-column: 1 / -1; grid-row: 2; width: 100%; gap: 0.2rem 1rem; }
+  .nav-links .hide-sm { display: none; }
+  .hero { padding-top: 2.2rem; }
+  .hero .btn, .hero .btn.ghost, .cta-band .btn {
+    display: block;
+    width: 100%;
+    max-width: 22rem;
+    text-align: center;
+    margin-left: 0;
+  }
+  .hero .btn.ghost, .cta-band .btn.ghost { margin-top: 0.55rem; }
+}
+@media (min-width: 861px) {
+  .cases { grid-template-columns: 1fr 1fr; }
+  .cases .span-2 { grid-column: 1 / -1; }
+  .steps { grid-template-columns: 1fr 1fr; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="#top">Julio Moreira</a>
+      <nav class="nav-links" aria-label="Seções da página">
+        <a href="#services">Serviços</a>
+        <a class="hide-sm" href="#how">Como funciona</a>
+        <a href="#cases">Estudos de caso</a>
+        <a class="hide-sm" href="#report">O relatório</a>
+        <a href="#method">Método</a>
+      </nav>
+      <div class="lang" aria-label="Idioma">
+        <span aria-current="page">PT</span>
+        <a href="index.html" lang="en" hreflang="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap-narrow">
+        <p class="kicker">Beta reading · Leitura crítica</p>
+        <h1>Eu leio como o leitor-alvo e audito como engenheiro.</h1>
+        <p class="lede">Um relatório de leitura estruturado sobre o que o seu público realmente sente — gancho, personagens, química, enredo, ritmo, continuidade — não uma correção gramatical e não uma reescrita.</p>
+        <p class="hero-meta">
+          <span>Romance, dark romance, fantasia e romantasia</span>
+          <span>Relatórios em inglês · manuscritos também em português brasileiro</span>
+          <span>Leitura humana, com apoio de IA, e validação humana</span>
+        </p>
+        <!-- JULIO: cole a URL do seu Gig do Fiverr no href abaixo, no lugar de #fiverr-link. Faça o mesmo em index.html e em pt.html, em todos os botões. -->
+        <a class="btn" href="#fiverr-link">Me contrate no Fiverr</a>
+        <a class="btn ghost" href="#cases">Ver estudos de caso</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <h2>O que eu observo</h2>
+        <p class="section-intro">Sou engenheiro de produção, com especialização em engenharia da qualidade, e leitor de longa data de fantasia de todos os tipos, romantasia, suspense e histórias com protagonistas femininas fortes. Isso molda o trabalho: checklists estruturados, auditoria de consistência e continuidade, e um feedback que explica por que um trecho me tirou da história — não só que tirou.</p>
+        <div class="grid-3">
+          <article class="card"><div class="tag">01</div><h3>Leitura crítica / avaliativa</h3><p>Uma avaliação estruturada do gancho, dos personagens, da química e da tensão, do enredo e do ritmo, e de se o leitor-alvo seguiria adiante. Os problemas vêm por ordem de impacto, não como resumo capítulo a capítulo.</p></article><article class="card"><div class="tag">02</div><h3>Continuidade e bíblia de série</h3><p>Contradições, fios soltos, nomes ou fatos que colidem com livros anteriores, e linhas do tempo que não fecham.</p></article><article class="card"><div class="tag">03</div><h3>Verossimilhança e pesquisa</h3><p>Quando a história depende de um ofício real, de um esporte, de um relógio ou de uma conta, eu confiro se a página é coerente consigo mesma e com a regra que ela usa.</p></article><article class="card"><div class="tag">04</div><h3>Ritmo e estrutura</h3><p>Ciclos que se repetem, descobertas contadas mais de uma vez, trechos que afundam, e se um corte, uma fusão ou um desfecho antecipado serviria ao livro.</p></article><article class="card"><div class="tag">05</div><h3>Personagens e arco do casal</h3><p>Agência, recompensas atrasadas, vozes indistinguíveis, e se as viradas do casal vêm do caráter — não de um procedimento conveniente.</p></article><article class="card"><div class="tag">06</div><h3>Voz e auditoria de repetição</h3><p>Tiques recorrentes, frases longas demais e capítulos que abrem do mesmo jeito: padrões que tiram o leitor da história, não uma lista de erros de digitação.</p></article><article class="card"><div class="tag">07</div><h3>Checagem final pré-publicação</h3><p>Uma última passada em contradições que sobraram, formato e consistência, antes de o arquivo ir para publicação.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="alt">
+      <div class="wrap">
+        <h2>Como funciona</h2>
+        <p class="section-intro">Isto é crítica do ponto de vista do leitor. Eu não faço copidesque linha a linha e não entrego o manuscrito reescrito.</p>
+        <div class="steps">
+          <article class="step"><div class="n">1</div><div><h3>Você envia o livro</h3><p>O manuscrito em DOCX, PDF ou um link só de visualização, mais a contagem de palavras, o gênero, o estágio do rascunho e as perguntas que quiser ver respondidas.</p></div></article><article class="step"><div class="n">2</div><div><h3>Eu leio o texto</h3><p>Leio como leitor-alvo do gênero, com um checklist de gancho, personagem, continuidade e dos momentos que me tiraram da história.</p></div></article><article class="step"><div class="n">3</div><div><h3>Uma segunda passada, com IA</h3><p>Uso IA para ajudar a achar padrões, contradições e fios soltos — e confiro cada afirmação no texto. Se eu não encontrar, não entra no relatório.</p></div></article><article class="step"><div class="n">4</div><div><h3>Eu reescrevo e assino</h3><p>Você recebe um relatório nas minhas palavras, não um resumo cru de máquina. Eu me responsabilizo por cada comentário.</p></div></article><article class="step"><div class="n">5</div><div><h3>Uma revisão está incluída</h3><p>A revisão inclusa serve para esclarecer ou ampliar o relatório. Um rascunho reescrito é um pedido novo.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="wrap">
+        <h2>Estudos de caso (manuscritos próprios)</h2>
+        <p class="notice"><strong>Estes são estudos da minha própria ficção, não trabalho para clientes.</strong> Não há depoimentos nem notas de clientes aqui. Os casos estão anonimizados — sem títulos, sem nomes de personagens — e mostram o tipo de leitura que eu de fato faço: avaliação de desenvolvimento, continuidade e verossimilhança, bíblia de série e auditoria de voz.</p>
+        <div class="cases">
+          <article class="case span-2">
+            <header>
+              <div class="tag">Avaliação de desenvolvimento</div>
+              <h3>Dark romance universitário — rascunho</h3>
+              <p class="scale">107.363 palavras · 30 capítulos</p>
+            </header>
+            <dl>
+              <dt>O que encontrei</dt><dd>A premissa se sustentava; a execução não estava pronta (nota geral do rascunho: 5,5/10). A continuidade da série estava quebrada: o cenário, uma sociedade fechada e uma colega de quarto do livro 1 tinham sumido; nomes colidiam com outros volumes; a carreira do protagonista e o epílogo contradiziam o livro 1. A mesma descoberta era contada três vezes, e o mesmo ciclo de briga e separação se repetia três vezes; o antagonista nunca entrava em cena. O primeiro beijo só chegava aos 56% do livro; o clímax era resolvido por terceiros; a heroína era resgatada quatro vezes, contra a promessa da própria história. Os dois pontos de vista eram indistinguíveis. Havia 252 frases com mais de 40 palavras; uma mesma família de palavras aparecia 112 vezes; dois verbos de fala repetidos apareciam 94 vezes; 18 dos 30 capítulos abriam com uma indicação de hora.</dd>
+              <dt>O que sugeri</dt><dd>Uma reescrita estrutural, não um polimento: fundir capítulos de 30 para 23 (cerca de 82 mil a 85 mil palavras, um corte de 22%); restaurar a continuidade da série e alinhar o epílogo ao livro 1; renomear por script os nomes que colidiam; antecipar o primeiro beijo para cerca de 40%; devolver a vitória do clímax à heroína; colocar o antagonista em cena; diferenciar as duas vozes e tirar as aberturas com hora. Também apresentei três escopos — completo, focado e híbrido — para o plano de reescrita ser honesto.</dd>
+              <dt>O que entreguei</dt><dd>Um relatório de diagnóstico escrito, com a nota, os pontos fortes, os problemas por ordem de impacto e o plano de reescrita em três escopos. Este caso foi a avaliação de um rascunho, não uma reescrita já concluída.</dd>
+            </dl>
+          </article><article class="case">
+            <header>
+              <div class="tag">Continuidade e verossimilhança técnica</div>
+              <h3>Dark romance universitário esportivo — remo</h3>
+              <p class="scale">81.157 palavras · 28 capítulos e um epílogo</p>
+            </header>
+            <dl>
+              <dt>O que encontrei</dt><dd>As medidas dos barcos estavam erradas para a classe: um oito listado com 26 metros (corrigido para 18 metros, em seis ocorrências) e um double com 8,5 metros (corrigido para 9,5). As posições de quem governa o barco e de quem rema eram incoerentes com o esporte. O lado da raia e a direção do vento trocavam de um capítulo para outro. A matemática de um esquema de bolsas — um total anunciado que precisava ser a soma de um número real e de um número fantasma — e as datas de formatura oscilavam ao longo do livro.</dd>
+              <dt>O que sugeri</dt><dd>Aplicar um único mapa da raia a todo o manuscrito; corrigir as medidas dos barcos e a disposição nas embarcações; e deixar a conta das bolsas e as datas de formatura coerentes em todos os capítulos que as usavam.</dd>
+              <dt>O que entreguei</dt><dd>O manuscrito corrigido, as notas de revisão e arquivos EPUB e DOCX prontos para publicação. Uma checagem final de consistência no arquivo revisado não encontrou violações restantes.</dd>
+            </dl>
+          </article><article class="case">
+            <header>
+              <div class="tag">Continuidade forense e auditoria de voz</div>
+              <h3>Dark romance paranormal</h3>
+              <p class="scale">Auditoria do manuscrito completo, do prólogo ao epílogo, inclusive interlúdios históricos</p>
+            </header>
+            <dl>
+              <dt>O que encontrei</dt><dd>Um artefato estava datado de 1319 na narrativa principal e de 1317 nos interlúdios, que também situavam uma prisão relacionada dois anos depois de 1317. Uma personagem era descrita com cinquenta anos de casamento num capítulo, mas as datas e o tempo de viuvez dados mais adiante somavam cerca de vinte e sete ou vinte e oito anos. Um prazo escorregava um dia; a numeração das folhas de um códice saltava; uma cicatriz era escura em alguns capítulos e pálida ou branca em outros; um ferimento adquirido depois era tratado como se fosse hereditário. Na linha: uma imagem de olhos vermelhos ou incandescentes aparecia mais de 35 vezes; um posicionamento “atrás do vidro”, mais de 60 vezes; cerca de 18 cenas abriam com a mesma chuva.</dd>
+              <dt>O que sugeri</dt><dd>Um mapa de correção capítulo a capítulo para as datas, a conta do casamento, a cicatriz, a herança e a numeração das folhas — e uma lista de cortes para as repetições mecânicas, mantendo só as menções primeiras e necessárias.</dd>
+              <dt>O que entreguei</dt><dd>Um relatório de continuidade forense e uma auditoria de voz e ritmo, com a redação exata de cada correção de continuidade (de / para).</dd>
+            </dl>
+          </article><article class="case">
+            <header>
+              <div class="tag">Bíblia de série, worldbuilding e cronologia</div>
+              <h3>Romantasia — volume de série</h3>
+              <p class="scale">Prólogo, 32 capítulos e um epílogo (34 seções)</p>
+            </header>
+            <dl>
+              <dt>O que encontrei</dt><dd>A contagem de cativas num cárcere mágico era 40 nos capítulos iniciais e 41 mais adiante. Entre dois capítulos do meio do livro, a contagem de dias do mundo saltava cerca de 45 dias, contra marcas de tempo anteriores. Os números de baixas numa cena não fechavam (19 contra 12). Um grupo de quatro reforços virava seis no capítulo seguinte; um grupo de doze continuava “doze” depois de quatro prisões. O reinado de um líder não cabia nas idades e nos invernos indicados. O ferimento fatal de uma personagem era um tiro no ombro num capítulo e um tiro na cabeça, já mortal, em outro. Uma regra do sistema de magia (um gás que mata em uma a duas horas) era quebrada por uma sobrevivência posterior.</dd>
+              <dt>O que sugeri</dt><dd>Padronizar as contagens; recalcular a numeração contínua dos dias para o último ato fechar com a linha do começo; alinhar ferimentos e mortes; e fechar a brecha da regra mágica na própria página, em vez de deixar o leitor adivinhar.</dd>
+              <dt>O que entreguei</dt><dd>Uma auditoria forense e editorial combinada, e uma nota atualizada de bíblia da série com os fatos que os próximos livros precisam manter.</dd>
+            </dl>
+          </article><article class="case">
+            <header>
+              <div class="tag">Linha do tempo, continuidade de objetos e padrões de voz</div>
+              <h3>Dark romance de família criminosa</h3>
+              <p class="scale">Prólogo, 28 capítulos e um epílogo</p>
+            </header>
+            <dl>
+              <dt>O que encontrei</dt><dd>No mesmo capítulo, um casamento estava “daqui a cinco dias” e “daqui a seis dias”; o calendário do próprio livro sustenta cinco. Uma gravação dita de 3 horas e 40 minutos não cobria uma chegada que, pelo relógio do livro, ocorria 4 horas e 8 minutos depois do início da gravação. A idade em que uma personagem passou a carregar uma faca de proteção, e quantos anos isso cobria, não batia em três cenas (15 contra 16; 9 contra 10 anos). Um anel estimado saía das mãos de uma personagem e depois reaparecia com um fio que já tinha sido retirado, sem nenhuma cena devolvendo o objeto. 25 dos 28 capítulos abriam com a mesma fórmula, nove deles com a construção idêntica “eu disse a mim mesmo/mesma”. Um tique “Primeiro… Depois… Por fim…” aparecia cerca de 17 vezes.</dd>
+              <dt>O que sugeri</dt><dd>Alinhar a contagem regressiva do casamento e a duração da gravação ao relógio do livro (a gravação precisava de pelo menos 4 horas e 8 minutos; propus registrar 4 horas e meia para cobrir também o fim da cena). Padronizar a linha do tempo da faca; plantar um gesto breve que devolva o anel; e quebrar o padrão de abertura dos capítulos pelo menos na segunda metade do livro.</dd>
+              <dt>O que entreguei</dt><dd>Uma auditoria forense do manuscrito inteiro, com um mapa cirúrgico de correção — capítulo exato, o problema e a linha proposta no lugar.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="report" class="alt">
+      <div class="wrap">
+        <div class="grid-2 report" style="align-items:start">
+          <div>
+            <h2>O que você recebe</h2>
+            <p class="section-intro">Um relatório de leitura em PDF ou DOCX, organizado por elemento da história. Eu assinalo problemas de linha que me tiraram da leitura; não entrego o manuscrito corrigido. Opcional, quando pedido: comentários no documento em um conjunto limitado de trechos — não uma marcação do manuscrito inteiro.</p>
+          </div>
+          <div class="card">
+            <div class="tag">Estrutura do relatório</div>
+            <ol>
+              <li>Impressão geral</li><li>O que já funciona</li><li>Abertura / gancho</li><li>Personagens</li><li>Química e tensão</li><li>Enredo, conflito e ritmo</li><li>Worldbuilding (inclusive o mundo social de uma história contemporânea)</li><li>Diálogo e bandeiras de linha</li><li>Respostas às suas perguntas</li><li>Notas de revisão por prioridade: precisa corrigir / deveria corrigir / opcional ou gosto</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="method">
+      <div class="wrap-narrow">
+        <h2>Método, IA e o seu livro inédito</h2>
+        <p>Eu leio o seu manuscrito. Uso IA como segunda passada para ajudar a achar padrões, contradições e fios soltos. Depois reescrevo o relatório e me responsabilizo por cada comentário. Isto é feedback humano, com apoio de IA: não um despejo cru de chatbot, e não um serviço “100% sem IA” por padrão.</p><p>Se você precisa de uma leitura 100% humana, fale comigo antes de fazer o pedido. Eu honro isso só quando combinamos antes de o trabalho começar. Não aceito um pedido “sem IA” e depois uso IA mesmo assim.</p><p>Os manuscritos são tratados em ferramentas com cuidado de privacidade, não em chatbots públicos. Uso o seu arquivo só para cumprir o pedido. Não o compartilho e não reutilizo trabalho de cliente neste portfólio — os estudos de caso acima são manuscritos meus. Apago as cópias de trabalho depois da janela de revisão.</p><p>Trabalho de forma remota a partir do Brasil (horário de Brasília). Sou falante nativo de português brasileiro e falo inglês com fluência. Também escrevo e publico ficção de forma independente, e é por isso que posso mostrar este tipo de caso.</p>
+      </div>
+    </section>
+
+    <section class="cta-band alt" id="hire">
+      <div class="wrap-narrow">
+        <h2>Se você quer esse tipo de leitura no seu livro</h2>
+        <p>Pacotes e prazos ficam no Fiverr. Se a sua contagem de palavras cair entre os pacotes ou passar de 80 mil, escreva antes de pedir que eu mando uma oferta personalizada.</p>
+        <!-- JULIO: cole a URL do seu Gig do Fiverr no href abaixo, no lugar de #fiverr-link. -->
+        <a class="btn" href="#fiverr-link">Me contrate no Fiverr</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div>Julio Moreira · Campos dos Goytacazes, Brasil</div>
+      <div>Beta reading humano, com apoio de IA. Nenhum manuscrito de cliente aparece nesta página.</div>
+    </div>
+  </footer>
+</body>
+</html>
